@@ -4,6 +4,7 @@ import com.intellij.openapi.application.ApplicationAdapter;
 import com.intellij.openapi.application.ApplicationManager;
 import com.worklog.plugin.service.GitService;
 import com.worklog.plugin.service.ReportService;
+import com.worklog.plugin.service.SettingsService;
 import com.worklog.plugin.service.TaskService;
 import com.worklog.plugin.storage.StorageManager;
 
@@ -19,12 +20,16 @@ public class WorkLogPluginInitializer extends ApplicationAdapter {
     private static GitService gitService;
     private static ReportService reportService;
     private static StorageManager storageManager;
+    private static SettingsService settingsService;
 
     public static void initialize(Path projectPath) {
-        // 初始化存储管理器（默认使用项目目录）
+        // 初始化设置服务
+        settingsService = new SettingsService(projectPath);
+
+        // 初始化存储管理器
         storageManager = new StorageManager(
-                StorageManager.StorageType.PROJECT,
-                null
+                settingsService.getSettings().getStorageType(),
+                settingsService.getSettings().getCustomStoragePath()
         );
 
         Path baseDir = storageManager.getBaseDir(projectPath.toString());
@@ -49,5 +54,9 @@ public class WorkLogPluginInitializer extends ApplicationAdapter {
 
     public static StorageManager getStorageManager() {
         return storageManager;
+    }
+
+    public static SettingsService getSettingsService() {
+        return settingsService;
     }
 }
