@@ -1,0 +1,41 @@
+<!DOCTYPE idea-plugin PUBLIC "Plugin/DTD" "http://www.jetbrains.org/intellij/schema/intellij-plugin-203.dtd">
+<idea-plugin>
+    <id>com.worklog.plugin</id>
+    <name>WorkLog</name>
+    <version>1.0.0</version>
+    <vendor email="worklog@example.com" url="https://github.com/CaroNiu/WorkLog-plugin">
+        WorkLog
+    </vendor>
+
+    <description>
+        <![CDATA[
+            <h2>WorkLog - 任务管理与周报生成插件</h2>
+            <p>帮助开发者管理日常任务，自动生成周报/月报/年报。</p>
+            <ul>
+                <li>手动添加任务</li>
+                <li>Git 提交统计</li>
+                <li>一键生成周报</li>
+                <li>支持周报/月报/年报</li>
+            </ul>
+        ]]>
+    </description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.git4idea</depends>
+
+    <applicationListeners>
+        <listener class="com.worklog.plugin.WorkLogPluginInitializer"
+                  topic="com.intellij.openapi.application.ApplicationListener"/>
+    </applicationListeners>
+
+    <actions>
+        <action id="WorkLog.OpenToolWindow"
+                class="com.worklog.plugin.ui.WorkLogToolWindowAction"
+                text="WorkLog"
+                description="打开 WorkLog 工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift W"/>
+        </action>
+    </actions>
+
+</idea-plugin>
